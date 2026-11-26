@@ -3,253 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="postbellum — Energy Engineering student in Italy. Energy, physics, computation and technical systems.">
-<meta name="theme-color" content="#121212">
-<title>postbellum</title>
+<title>postbellum · energy engineering</title>
+<meta name="description" content="postbellum. Energy engineering student in Italy. Code that models physical systems: crystal planes, distillation columns.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ecebe6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="postbellum">
+<meta property="og:description" content="Energy engineering student in Italy. Code that models physical systems.">
+<meta property="og:url" content="https://postbellum.github.io/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://postbellum.github.io/">
 <link rel="icon" href="icon.ico" type="image/x-icon">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#121212;--fg:#e0e0e0;--muted:#8d8d8d;--red:#990000;--line:#454545;
-  --sans:"IBM Plex Sans",Arial,sans-serif;
-  --display:"IBM Plex Sans Condensed","Arial Narrow",sans-serif;
-  --mono:"IBM Plex Mono","Courier New",monospace;
-  --pad:32px
+  --paper:#ecebe6;--ink:#0e0e0e;--mute:#5c5b57;--rule:#0e0e0e;--hair:#c4c2bb;--sig:#d7261e;
+  --sans:"Helvetica Neue",Helvetica,Arial,"Liberation Sans",sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Times New Roman",Times,"Liberation Serif",serif;
+  --gut:clamp(16px,2.2vw,32px);--cols:12
 }
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg)}
-body{font-family:var(--sans);overflow-x:hidden}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#0e0e0e;--ink:#e9e8e3;--mute:#9a9892;--rule:#e9e8e3;--hair:#33322f;--sig:#ff4b3e}
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font:400 16px/1.5 var(--sans);overflow-x:hidden}
 a{color:inherit;text-decoration:none}
-a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-body::before{
-  content:"";position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.055;
-  mix-blend-mode:screen;
-  background:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E")
-}
-.shell{
-  min-height:100vh;display:grid;
-  grid-template-columns:minmax(0,1.52fr) minmax(430px,.88fr);
-  border-top:2px solid var(--fg)
-}
+:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.skip{position:absolute;left:var(--gut);top:-60px;padding:12px 16px;background:var(--ink);color:var(--paper);font:700 13px/1 var(--mono);z-index:9}
+.skip:focus{top:8px}
+.mono{font-family:var(--mono);font-size:12px;line-height:1.3;letter-spacing:.06em;text-transform:uppercase}
+.wrap{padding-inline:var(--gut)}
+.grid,.row{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gut)}
+
+/* sheet bar + ruler */
+.bar{display:flex;justify-content:space-between;gap:16px;padding-block:14px;border-bottom:2px solid var(--rule)}
+.ruler{border-bottom:1px solid var(--rule)}
+.ruler span{padding:6px 0 5px 6px;border-left:1px solid var(--hair);color:var(--mute);font:11px/1 var(--mono)}
+.ruler span:first-child{border-left-color:var(--rule)}
 
 /* hero */
-.hero{
-  min-height:100vh;position:relative;display:grid;grid-template-rows:auto 1fr auto;
-  padding:34px 42px 34px 48px;border-right:2px solid var(--fg)
-}
-.hero::after{
-  content:"";position:absolute;top:0;right:-2px;width:2px;height:31vh;background:var(--red)
-}
-.indexline,.identity dt,.section-title,.row .label,.project-kicker,.contact-label,.contact small,.footer{
-  font-family:var(--mono);font-weight:600;text-transform:uppercase
-}
-.indexline{
-  display:flex;justify-content:space-between;gap:24px;color:var(--muted);
-  font-size:12px;line-height:1.1;letter-spacing:.18em
-}
-.indexline strong{color:var(--fg)}
-.hero-core{align-self:center;padding:5vh 0 8vh}
-.name{
-  margin:0;font-family:var(--display);font-size:clamp(78px,9.2vw,154px);
-  font-weight:600;line-height:.82;letter-spacing:-.038em;text-transform:lowercase;white-space:nowrap
-}
-.name::after{
-  content:"";display:block;width:72px;height:7px;margin-top:30px;background:var(--red)
-}
-.identity{
-  max-width:620px;margin:32px 0 0;padding-top:16px;
-  display:grid;grid-template-columns:150px 1fr;gap:18px 30px;border-top:2px solid var(--fg)
-}
-.identity dt{margin:0;color:var(--muted);font-size:11px;letter-spacing:.14em}
-.identity dd{margin:0;font-size:16px;line-height:1.5}
-.quote{max-width:670px;padding-top:18px;border-top:2px solid var(--red)}
-.quote blockquote{
-  margin:0;font:italic 600 clamp(20px,1.75vw,28px)/1.15 var(--display);letter-spacing:-.012em
-}
-.quote cite{
-  display:block;margin-top:14px;color:var(--muted);
-  font:600 10px/1.2 var(--mono);font-style:normal;letter-spacing:.13em;text-transform:uppercase
+.hero{padding-top:clamp(40px,9vh,110px);border-bottom:2px solid var(--rule)}
+h1{margin:0 0 0 -.045em;font:700 clamp(58px,17.4vw,300px)/.8 var(--sans);letter-spacing:-.065em;white-space:nowrap}
+h1 i{font-style:normal;color:var(--sig)}
+.lede{margin-top:clamp(32px,7vh,88px);border-top:1px solid var(--rule)}
+.lede p{grid-column:1/span 6;margin:0;padding:22px 0 40px;font-size:clamp(20px,1.9vw,28px);line-height:1.25;letter-spacing:-.012em;max-width:30ch}
+.spec{grid-column:8/span 5;margin:0;padding:22px 0 40px;display:grid;grid-template-columns:auto 1fr;gap:10px 24px;align-content:start}
+.spec dt{color:var(--mute)}
+.spec dd{margin:0;line-height:1.35}
+.dot{display:inline-block;width:9px;height:9px;margin-right:8px;background:var(--sig);vertical-align:1px}
+
+/* sections */
+.sec{border-bottom:2px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:20px;padding-block:18px 14px}
+h2{margin:0;font:700 clamp(28px,3.4vw,48px)/1 var(--sans);letter-spacing:-.035em}
+.sec-head .mono{color:var(--mute)}
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.row{align-items:baseline;min-height:64px;padding:18px var(--gut);margin-inline:calc(var(--gut) * -1)}
+.rows li{border-bottom:1px solid var(--hair)}
+.rows li:last-child{border-bottom:0}
+.row .n{grid-column:1;color:var(--mute)}
+.row .t{grid-column:2/span 4;font:700 clamp(22px,2.3vw,34px)/1.05 var(--sans);letter-spacing:-.025em}
+.row .d{grid-column:6/span 4;font-size:15px;line-height:1.45;max-width:44ch}
+.row .k{grid-column:10/span 2;color:var(--mute)}
+.row .a{grid-column:12;justify-self:end;font:700 20px/1 var(--sans)}
+.row:hover{background:var(--ink);color:var(--paper)}
+.row:hover .n,.row:hover .k{color:var(--paper)}
+.row:hover .a{color:var(--sig)}
+.row:active{background:var(--sig);color:var(--paper)}
+
+.links .row .t{grid-column:2/span 5}
+.links .row .k{grid-column:7/span 5}
+
+.mail{padding-block:12px 40px}
+.addr{display:block;font:700 clamp(26px,5.6vw,92px)/.95 var(--sans);letter-spacing:-.045em;overflow-wrap:anywhere}
+.addr span{color:var(--mute);font-weight:400}
+.mail p{margin:20px 0 0;color:var(--mute)}
+
+/* verse */
+.verse{margin:0;padding-block:clamp(56px,12vh,140px);border-bottom:2px solid var(--rule)}
+.verse blockquote{grid-column:3/span 9;margin:0;font:italic 400 clamp(30px,4.6vw,76px)/1.02 var(--serif);letter-spacing:-.02em}
+.verse figcaption{grid-column:3/span 9;margin-top:22px;color:var(--mute)}
+
+/* title block */
+.tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.4fr;border-bottom:2px solid var(--rule)}
+.tb div,.tb a{padding:12px 12px 14px;border-left:1px solid var(--rule);min-height:72px}
+.tb > :first-child{border-left:0;padding-left:0}
+.tb small{display:block;margin-bottom:8px;color:var(--mute);font:11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.tb strong{font:700 16px/1.2 var(--sans)}
+.tb a:hover{background:var(--ink);color:var(--paper)}
+.tb a:hover small{color:var(--paper)}
+.tb .end{padding-right:0}
+
+/* entry */
+@media (prefers-reduced-motion:no-preference){
+  h1{animation:in .7s cubic-bezier(.2,.7,.1,1) both}
+  .lede{animation:rule .9s .15s cubic-bezier(.2,.7,.1,1) both}
+  @keyframes in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes rule{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 }
 
-/* rail */
-.rail{min-height:100vh;display:flex;flex-direction:column}
-.rail-head{min-height:19vh;padding:32px var(--pad) 28px;border-bottom:2px solid var(--fg)}
-.rail-head .code{
-  color:var(--muted);font:600 10px/1.2 var(--mono);letter-spacing:.13em;text-transform:uppercase
+/* narrow */
+@media (max-width:900px){
+  :root{--cols:6}
+  .ruler span:nth-child(n+7){display:none}
+  .lede p{grid-column:1/-1;padding-bottom:8px}
+  .spec{grid-column:1/-1;padding-top:16px}
+  .row .a{grid-column:6}
+  .row .d{grid-column:2/span 4;margin-top:8px}
+  .row .k{grid-column:2/span 4;margin-top:8px;grid-row:3}
+  .links .row .t{grid-column:2/span 4}
+  .links .row .k{grid-column:2/span 4;grid-row:2}
+  .verse blockquote,.verse figcaption{grid-column:1/-1}
+  .tb{grid-template-columns:1fr 1fr}
+  .tb > *{border-top:1px solid var(--rule)}
+  .tb > :first-child{grid-column:1/-1;border-top:0}
+  .tb > :nth-child(2),.tb > :nth-child(4){border-left:0;padding-left:0}
 }
-.rail-head p{max-width:390px;margin:28px 0 0;font-size:15px;font-weight:500;line-height:1.55}
-.rail-head b{color:var(--red)}
-.section{padding:0 var(--pad);border-bottom:2px solid var(--fg)}
-.section-title{
-  display:flex;justify-content:space-between;gap:20px;padding:13px 0 10px;
-  color:var(--muted);font-size:10px;letter-spacing:.14em
-}
-.section-title span:first-child{color:var(--fg)}
-.row{
-  min-height:68px;display:grid;grid-template-columns:94px 1fr 20px;gap:14px;
-  align-items:center;border-top:1px solid var(--line)
-}
-.row:first-of-type{border-top:2px solid var(--fg)}
-.row .label{color:var(--muted);font-size:10px;letter-spacing:.1em}
-.row .value{
-  overflow-wrap:anywhere;font:600 23px/1 var(--display);letter-spacing:-.018em
-}
-.row .arrow{color:#a0a0a0;font-size:16px;text-align:right}
-.row:hover,.project:hover,.more-projects:hover{background:var(--red);color:var(--fg)}
-.row:hover .label,.row:hover .arrow,.project:hover .project-kicker{color:var(--fg)}
-
-.project{display:block;padding:22px 0 24px;border-top:2px solid var(--fg)}
-.project:hover{margin-inline:calc(var(--pad) * -1);padding-inline:var(--pad)}
-.project-kicker{
-  display:flex;justify-content:space-between;gap:16px;color:var(--muted);
-  font-size:11px;line-height:1.1;letter-spacing:.12em
-}
-.project-name{
-  margin:17px 0 9px;font:700 clamp(34px,3.3vw,52px)/.9 var(--display);
-  letter-spacing:-.025em;text-transform:uppercase
-}
-.project-desc{max-width:390px;margin-bottom:0;font-size:14px;font-weight:500;line-height:1.55}
-.more-projects{
-  margin:22px 0 26px;padding:14px 16px;display:flex;justify-content:space-between;gap:20px;
-  border:2px solid var(--fg);font:600 12px/1.1 var(--mono);letter-spacing:.03em;text-transform:uppercase
-}
-.more-projects:hover{border-color:var(--red)}
-
-.contact{margin-top:auto;padding:22px var(--pad) 26px;border-bottom:2px solid var(--fg)}
-.contact-label{color:var(--muted);font-size:11px;letter-spacing:.15em}
-.email{
-  display:block;margin-top:14px;overflow-wrap:anywhere;
-  font:600 clamp(20px,1.75vw,26px)/1.05 var(--display);letter-spacing:-.018em
-}
-.contact small{display:block;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.55}
-.footer{
-  min-height:72px;padding:18px var(--pad);display:flex;justify-content:space-between;align-items:flex-end;
-  gap:24px;color:var(--muted);font-size:11px;letter-spacing:.13em
-}
-.footer a:hover{color:var(--fg)}
-.footer .end{color:var(--red);font:700 26px/.8 var(--display);letter-spacing:0}
-
-/* responsive */
-@media(max-width:900px){
-  :root{--pad:22px}
-  .shell{display:block}
-  .hero{
-    min-height:auto;padding:24px var(--pad) 36px;border-right:0;border-bottom:2px solid var(--fg)
-  }
-  .hero::after{
-    top:auto;right:auto;bottom:-2px;left:var(--pad);width:35vw;height:2px
-  }
-  .hero-core{padding:16vh 0 12vh}
-  .name{
-    font-size:clamp(66px,18.8vw,126px);line-height:.82;letter-spacing:-.04em;white-space:normal
-  }
-  .name::after{width:58px;height:9px;margin-top:24px}
-  .identity{grid-template-columns:108px 1fr;gap:12px 18px}
-  .quote{margin-top:8vh}
-  .rail{min-height:auto}
-  .rail-head{min-height:auto;padding:22px var(--pad)}
-}
-@media(max-width:520px){
-  :root{--pad:18px}
-  .indexline{font-size:10px}
-  .hero-core{padding:13vh 0 10vh}
-  .name{font-size:18vw}
-  .identity{grid-template-columns:1fr;gap:5px}
-  .identity dd{margin-bottom:12px}
-  .quote blockquote{font-size:19px}
-  .row{min-height:57px;grid-template-columns:74px 1fr 16px;gap:10px}
-  .row .value{font-size:17px}
-  .project-name{font-size:38px}
+@media (max-width:520px){
+  .bar .hide-s{display:none}
+  .row{padding-block:16px}
 }
 </style>
 </head>
-
 <body>
-<main class="shell">
-  <section class="hero" aria-labelledby="site-title">
-    <div class="indexline">
-      <strong>postbellum / 001</strong>
-      <span>energy engineering · italy</span>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
 
-    <div class="hero-core">
-      <h1 class="name" id="site-title">postbellum</h1>
-      <dl class="identity">
-        <dt>field</dt><dd>Energy engineering.</dd>
-        <dt>orbit</dt><dd>Energy · physics · computation · systems.</dd>
-        <dt>state</dt><dd>Student. Building things slowly.</dd>
+<div class="wrap">
+  <header class="bar mono">
+    <b>postbellum</b>
+    <span class="hide-s">Energy engineering / Italy</span>
+    <span>Sheet 1 of 1</span>
+  </header>
+  <div class="ruler grid" aria-hidden="true">
+    <span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span>
+    <span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+  </div>
+</div>
+
+<main id="main">
+  <section class="hero wrap" aria-labelledby="title">
+    <h1 id="title">postbellum<i>.</i></h1>
+    <div class="lede grid">
+      <p>I study energy engineering in Italy. I write code that models physical things: crystal planes, heat, crude oil in a column. I build slowly. When something works, it goes here.</p>
+      <dl class="spec">
+        <dt class="mono">Field</dt><dd>Energy engineering</dd>
+        <dt class="mono">Subjects</dt><dd>Energy, physics, computation, systems</dd>
+        <dt class="mono">Status</dt><dd><span class="dot" aria-hidden="true"></span>Student</dd>
       </dl>
-    </div>
-
-    <div class="quote">
-      <blockquote>Nox erat et caelo fulgebat Luna sereno<br>inter minora sidera.</blockquote>
-      <cite>Horatius · Epodon XV</cite>
     </div>
   </section>
 
-  <aside class="rail" aria-label="Links and projects">
-    <header class="rail-head">
-      <span class="code">/ index // no. 01</span>
-      <p>Notes, code and small technical instruments. <b>No pitch.</b> No feed. Just work left in public.</p>
-    </header>
+  <section class="sec wrap" aria-labelledby="work">
+    <div class="sec-head"><span class="mono">01</span><h2 id="work">Work</h2></div>
+    <ul class="rows">
+      <li><a class="row" href="https://postbellum.github.io/miller-index-3D/">
+        <span class="n mono">01.1</span>
+        <span class="t">Miller 3D</span>
+        <span class="d">Type h, k and l. The plane appears inside the cubic cell with its equation and intercepts. Drag to turn it.</span>
+        <span class="k mono">Three.js / Crystallography</span>
+        <span class="a" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="row" href="https://postbellum.github.io/topping-unit-3d/">
+        <span class="n mono">01.2</span>
+        <span class="t">Topping Unit 3D</span>
+        <span class="d">Crude oil heats in the fired heater and splits up the column. Residue at the bottom, gas at the top. Click any part to read it.</span>
+        <span class="k mono">Three.js / Process engineering</span>
+        <span class="a" aria-hidden="true">↗</span>
+      </a></li>
+      <li><a class="row" href="https://github.com/postbellum/">
+        <span class="n mono">01.3</span>
+        <span class="t">The rest</span>
+        <span class="d">Smaller tools and unfinished things live on GitHub.</span>
+        <span class="k mono">github.com/postbellum</span>
+        <span class="a" aria-hidden="true">↗</span>
+      </a></li>
+    </ul>
+  </section>
 
-    <section class="section" aria-labelledby="platforms">
-      <div class="section-title" id="platforms"><span>Platforms</span><span>00—02</span></div>
-      <a class="row" href="https://github.com/postbellum/" target="_blank" rel="noopener noreferrer">
-        <span class="label">GitHub</span><span class="value">postbellum</span><span class="arrow">↗</span>
-      </a>
-      <a class="row" href="https://sr.ht/~postbellum" target="_blank" rel="noopener noreferrer">
-        <span class="label">Sourcehut</span><span class="value">~postbellum</span><span class="arrow">↗</span>
-      </a>
-      <a class="row" href="https://cogitatio.writeas.com/" target="_blank" rel="noopener noreferrer">
-        <span class="label">Blog</span><span class="value">Cogitatio</span><span class="arrow">↗</span>
-      </a>
-    </section>
+  <section class="sec links wrap" aria-labelledby="elsewhere">
+    <div class="sec-head"><span class="mono">02</span><h2 id="elsewhere">Links</h2></div>
+    <ul class="rows">
+      <li><a class="row" href="https://github.com/postbellum/"><span class="n mono">02.1</span><span class="t">GitHub</span><span class="k mono">postbellum</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://sr.ht/~postbellum"><span class="n mono">02.2</span><span class="t">Sourcehut</span><span class="k mono">~postbellum</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://cogitatio.writeas.com/"><span class="n mono">02.3</span><span class="t">Cogitatio</span><span class="k mono">Notes and essays</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://fosstodon.org/@postbellum" rel="me"><span class="n mono">02.4</span><span class="t">Mastodon</span><span class="k mono">@postbellum@fosstodon.org</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="https://x.com/postbellum_"><span class="n mono">02.5</span><span class="t">X</span><span class="k mono">@postbellum_</span><span class="a" aria-hidden="true">↗</span></a></li>
+    </ul>
+  </section>
 
-    <section class="section" aria-labelledby="projects">
-      <div class="section-title" id="projects"><span>Projects</span><span>03—04</span></div>
+  <section class="sec wrap" aria-labelledby="write">
+    <div class="sec-head"><span class="mono">03</span><h2 id="write">Mail</h2></div>
+    <div class="mail">
+      <span class="addr">postbellum <span>[at]</span> protonmail <span>[dot]</span> com</span>
+      <p class="mono">Replies can take a while.</p>
+    </div>
+  </section>
 
-      <a class="project" href="https://postbellum.github.io/miller-index-3D/" target="_blank" rel="noopener noreferrer">
-        <div class="project-kicker"><span>Three.js / crystallography</span><span>↗</span></div>
-        <div class="project-name">Miller 3D</div>
-        <p class="project-desc">Interactive crystallographic plane visualizer inside a cubic unit cell.</p>
-      </a>
-
-      <a class="project" href="https://postbellum.github.io/topping-unit-3d/" target="_blank" rel="noopener noreferrer">
-        <div class="project-kicker"><span>Three.js / process engineering</span><span>↗</span></div>
-        <div class="project-name">Topping Unit 3D</div>
-        <p class="project-desc">Interactive atmospheric crude-oil distillation visualizer: fired heater, fractionation column and product cuts.</p>
-      </a>
-
-      <a class="more-projects" href="https://github.com/postbellum/" target="_blank" rel="noopener noreferrer">
-        <span>More projects on GitHub</span><span>↗</span>
-      </a>
-    </section>
-
-    <section class="section" aria-labelledby="social">
-      <div class="section-title" id="social"><span>Signal</span><span>05—06</span></div>
-      <a class="row" href="https://x.com/intent/follow?screen_name=postbellum_" target="_blank" rel="noopener noreferrer">
-        <span class="label">X</span><span class="value">postbellum_</span><span class="arrow">↗</span>
-      </a>
-      <a class="row" href="https://fosstodon.org/@postbellum" target="_blank" rel="noopener noreferrer">
-        <span class="label">Mastodon</span><span class="value">@postbellum</span><span class="arrow">↗</span>
-      </a>
-    </section>
-
-    <section class="contact" aria-labelledby="contact">
-      <div class="contact-label" id="contact">Contact / 07</div>
-      <span class="email">postbellum [at] protonmail [dot] com</span>
-      <small>Do not necessarily expect a fast response.</small>
-    </section>
-
-    <footer class="footer">
-      <span>postbellum</span>
-      <a href="https://github.com/postbellum/" target="_blank" rel="noopener noreferrer">source ↗</a>
-      <span class="end">//</span>
-    </footer>
-  </aside>
+  <figure class="verse wrap grid">
+    <blockquote lang="la">Nox erat et caelo fulgebat Luna sereno inter minora sidera.</blockquote>
+    <figcaption class="mono">Horace, Epodes XV</figcaption>
+  </figure>
 </main>
+
+<footer class="wrap">
+  <div class="tb">
+    <div><small>Drawn by</small><strong>postbellum</strong></div>
+    <div><small>Scale</small><strong>1:1</strong></div>
+    <div><small>Sheet</small><strong>1 of 1</strong></div>
+    <div><small>Rev.</small><strong>2026.11</strong></div>
+    <a class="end" href="https://github.com/postbellum/postbellum.github.io"><small>Source</small><strong>View on GitHub ↗</strong></a>
+  </div>
+</footer>
 </body>
 </html>
